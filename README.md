@@ -1,12 +1,18 @@
-# Two Pointer
+# 시간 복잡도 계산
 
-| 난이도 | 문제 | 할 일 |
-| --- | --- | --- |
-| 하 | [Two Sum (1)](https://leetcode.com/problems/two-sum/description/) | 배열에서 합이 target인 두 원소 위치 찾기 |
-| 하 | [Two Sum II (167)](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/description/) | 정렬된 배열에서 합이 target인 두 원소의 위치 찾기 (추가 메모리 O(1)) |
-| 하 | [합이 target 미만인 쌍 (2824)](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/description/) | nums[i] + nums[j] < target인 쌍의 개수 세기 |
-| 중 | [Max Number of K-Sum Pairs (1679)](https://leetcode.com/problems/max-number-of-k-sum-pairs/description/) | 합이 k인 두 수를 골라 지우는 작업의 최대 횟수 구하기 |
-| 중 | [K-diff Pairs (532)](https://leetcode.com/problems/k-diff-pairs-in-an-array/description/) | 차이가 k인 서로 다른 값의 쌍 개수 세기 |
-| 중 | [3Sum (15)](https://leetcode.com/problems/3sum/description/) | 합이 0인 세 수의 조합을 중복 없이 모두 찾기 |
-| 중 | [3Sum Closest (16)](https://leetcode.com/problems/3sum-closest/description/) | 세 수의 합 중 target에 가장 가까운 값 구하기 |
-| 중 | [Valid Triangle Number (611)](https://leetcode.com/problems/valid-triangle-number/description/) | 삼각형을 만들 수 있는 세 변의 조합 개수 세기 |
+1초당 안전하게 돌릴 수 있는 연산 횟수를 $C = 10^8$ (1억, 좀 더 안전하게 보려면 $5 \times 10^7$)이라고 두면, 어떤 알고리즘의 시간 복잡도 $f(N)$이 통과하려면 반드시 아래 부등식을 만족해야 함
+
+$$f(N) \le T \times 10^8$$
+
+예시로는 $O(N^2)$ 이 만족되려면 $N^2 \le T \times 10^8$ 이어야 함.
+
+| 허용 가능한 최대 시간 복잡도 | $N$ 의 범위 | 주로 쓰이는 알고리즘 / 접근법 |
+| :--- | :--- | :--- |
+| $O(1)$ 또는 $O(\log N)$ | $N \ge 10^9$ (10억 이상) | 이분 탐색(파라메트릭 서치), 수학 공식, 분할 정복을 이용한 거듭제곱 |
+| $O(N)$ (또는 가벼운 $O(N \log N)$) | $N \le 1,000,000$ (100만) | 투 포인터, 슬라이딩 윈도우, 스택/큐, 해시맵 |
+| $O(N \log N)$ | $N \le 100,000 \sim 500,000$ | 정렬, 이분 탐색, 우선순위 큐(힙), 다익스트라, 세그먼트 트리 |
+| $O(N^2)$ | $N \le 2,000 \sim 5,000$ | 이중 반복문, 2차원 DP, 브루트포스 |
+| $O(N^3)$ | $N \le 500$ | 플로이드-워셜 ($500^3 = 1.25 \times 10^8$, 아슬아슬함) |
+| $O(N^3)$ 또는 $O(N^4)$ | $N \le 100$ | 플로이드-워셜, 3중 반복문 |
+| $O(2^N)$ | $N \le 20$ | 부분집합, DFS/백트래킹, 비트마스킹 DP |
+| $O(N!)$ | $N \le 10$ | 순열, 백트래킹 (완전 탐색) |
