@@ -6,7 +6,7 @@ import java.io.InputStreamReader;
 import java.util.Arrays;
 
 /**
- * 블랙잭</br>
+ * 일곱 난쟁이</br>
  * https://acmicpc.net/problem/2309</br>
  * ./gradlew test --tests '*N2309Test'
  *
